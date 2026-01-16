@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ai-customer-service-backend
+    runtime: docker
+    repo: https://github.com/mimeclub7-boop/ai-customer-service-backend
+    region: oregon
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: PORT
+        value: 8000
+    healthCheckPath: /
+    autoDeploy: true
+    
+# Note: Free tier doesn't support persistent disks
+# Data will be lost on restart
+# Upgrade to paid plan ($7/month) for persistent storage
